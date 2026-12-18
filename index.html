@@ -3,400 +3,443 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeCheck (Emarathe) — Pause. Verify. Stay Safe.</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>SafeCheck - Login & Sign Up</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #0f172a 0%, #050810 100%);
+      color: #f8fafc;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 15% 25%, #fff, transparent),
+        radial-gradient(2px 2px at 35% 75%, #cbd5e1, transparent),
+        radial-gradient(1.5px 1.5px at 70% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 65%, #e2e8f0, transparent),
+        radial-gradient(1px 1px at 50% 50%, #fff, transparent);
+      background-size: 400px 400px;
+      opacity: 0.45;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(13, 21, 32, 0.95);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 0 35px rgba(52, 211, 153, 0.12), 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b1220;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      transition: border-color 0.2s;
+    }
+
+    .input-wrap:focus-within {
+      border-color: #34d399;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+
+    .input-wrap input::placeholder {
+      color: #64748b;
+    }
+
+    .btn-zone {
+      position: relative;
+      height: 82px;
+      border: 1px dashed rgba(52, 211, 153, 0.3);
+      border-radius: 12px;
+      margin-top: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .action-btn {
+      position: absolute;
+      padding: 11px 32px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s ease, background 0.2s, color 0.2s;
+    }
+
+    .action-btn.ready {
+      background: #10b981;
+      color: #052e16;
+      border-color: #34d399;
+      transform: translate(0, 0) !important;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    .bars {
+      display: flex;
+      gap: 4px;
+    }
+
+    .bar {
+      width: 24px;
+      height: 4px;
+      border-radius: 99px;
+      background: #334155;
+      transition: background 0.25s;
+    }
+
+    .bar.active {
+      background: #34d399;
+    }
+
+    .switch-text {
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .switch-link {
+      color: #10b981;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .switch-link:hover {
+      text-decoration: underline;
+    }
+
+    .msg {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      display: none;
+    }
+
+    .msg.error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      display: block;
+    }
+
+    .msg.success {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      display: block;
+    }
+
+    #dashboardSection {
+      display: none;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      margin-top: 22px;
+      padding: 12px;
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-  <!-- Sticky Top Navigation (No User ID Shown) -->
-  <header class="navbar">
-    <div class="nav-brand" onclick="goToSection('top')">
-      <div class="logo-box pulse-glow">🛡️</div>
-      <div>
-        <div class="brand-row">
-          <h1>SafeCheck</h1>
-          <span class="emarathe-pill">EMARATHE</span>
+  <div class="stars"></div>
+
+  <div class="card">
+    <div id="authSection">
+      <h1 id="formTitle">Welcome back</h1>
+      <p class="subtitle" id="formSubtitle">The button is shy. Fill the form and it might stop running.</p>
+
+      <div id="statusMsg" class="msg"></div>
+
+      <form id="authForm">
+        <div class="field">
+          <div class="label-row">
+            <label for="emailInput">Email</label>
+          </div>
+          <div class="input-wrap">
+            <span>📧</span>
+            <input type="email" id="emailInput" placeholder="you@safecheck.in" required />
+          </div>
         </div>
-        <p class="tagline">Pause. Verify. Stay Safe.</p>
-      </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="passwordInput">Password</label>
+          </div>
+          <div class="input-wrap">
+            <span>🔒</span>
+            <input type="password" id="passwordInput" placeholder="Min. 8 characters" required />
+          </div>
+        </div>
+
+        <div class="btn-zone" id="btnZone">
+          <button type="submit" id="submitBtn" class="action-btn">Log in</button>
+        </div>
+
+        <div class="progress-row">
+          <div class="bars">
+            <span class="bar" id="bar1"></span>
+            <span class="bar" id="bar2"></span>
+          </div>
+          <span id="progressText">0/2 Fill the form. Until then, it runs.</span>
+        </div>
+      </form>
+
+      <p class="switch-text">
+        <span id="switchPrefix">New here?</span>
+        <span class="switch-link" id="toggleModeBtn">Create an account</span>
+      </p>
     </div>
-    <nav class="nav-links" id="main-nav">
-      <a href="#scam-checker" onclick="goToSection('scam-checker')">Scam Checker</a>
-      <a href="#live-alerts" onclick="goToSection('live-alerts')">Live Alerts</a>
-      <a href="#golden-hour" onclick="goToSection('golden-hour')">Golden Hour Help</a>
-      <a href="#safety-quiz" onclick="goToSection('safety-quiz')">2-Min Safety Quiz</a>
-    </nav>
-  </header>
 
-  <!-- ==================== 1. CIRCULAR REVEAL INTRO + FALLING WHITE PARTICLES LOGIN ==================== -->
-  <main id="auth-screen" class="auth-wrapper">
-    <!-- Video 1 Style: Falling White Particles Canvas -->
-    <canvas id="falling-white-canvas"></canvas>
-
-    <!-- Video 2 Style: Circular Ring Intro Loader -->
-    <div id="circle-intro" class="circle-intro-overlay">
-      <div class="ring-loader">
-        <svg viewBox="0 0 120 120">
-          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
-          <circle class="ring-progress" id="ring-progress" cx="60" cy="60" r="52"></circle>
-        </svg>
-        <span id="ring-percent">0%</span>
-      </div>
-      <p class="ring-caption">Initializing SafeCheck Shield...</p>
+    <div id="dashboardSection">
+      <div class="badge">✔ Authenticated</div>
+      <h1>SafeCheck Ready</h1>
+      <p class="subtitle" id="loggedUserEmail" style="margin-bottom: 10px;"></p>
+      <p style="font-size: 13px; color: #cbd5e1;">You are securely signed in.</p>
+      <button id="logoutBtn" class="logout-btn">Log out</button>
     </div>
-
-    <!-- Circular Expanding Portal Wrapper for Login Card -->
-    <div id="circular-portal" class="circular-portal">
-      <!-- LOGIN CARD -->
-      <div class="auth-card" id="login-card">
-        <h2 class="jump-text" data-text="Welcome back">Welcome back</h2>
-        <p class="auth-sub" id="shy-msg">The button is shy. Fill the form and it might stop running.</p>
-
-        <form onsubmit="submitLogin(event)" novalidate>
-          <div class="field-group">
-            <label for="login-email">Email</label>
-            <div class="input-box" id="email-box">
-              <span>✉️</span>
-              <input type="email" id="login-email" placeholder="you@safecheck.in" autocomplete="off" />
-              <span class="tick" id="email-tick">✓</span>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <div class="label-split">
-              <label for="login-pass">Password</label>
-              <a href="#" onclick="alert('Password reset link sent to your email!')">Forgot?</a>
-            </div>
-            <div class="input-box" id="pass-box">
-              <span>🔒</span>
-              <input type="password" id="login-pass" placeholder="Min. 8 characters" />
-              <span class="tick" id="pass-tick">✓</span>
-            </div>
-          </div>
-
-          <!-- Dodging Button Arena -->
-          <div class="arena" id="btn-arena">
-            <button type="submit" id="shy-btn" class="shy-btn">Log in</button>
-          </div>
-
-          <!-- 0/2 -> 1/2 -> 2/2 Progress -->
-          <div class="progress-row">
-            <div class="bars">
-              <span class="bar" id="bar1"></span>
-              <span class="bar" id="bar2"></span>
-            </div>
-            <span id="bar-text">0/2 Fill the form. Until then, it runs.</span>
-          </div>
-        </form>
-
-        <p class="switch-text">New here? <a href="#" onclick="toggleAuthCard('register')">Create an account</a></p>
-      </div>
-
-      <!-- REGISTER CARD -->
-      <div class="auth-card hidden" id="register-card">
-        <h2 class="jump-text" data-text="Create Account">Create Account</h2>
-        <p class="auth-sub">Join SafeCheck to check scams and protect your family.</p>
-
-        <form onsubmit="submitRegister(event)">
-          <div class="field-group">
-            <label>Full Name</label>
-            <div class="input-box">
-              <span>👤</span>
-              <input type="text" id="reg-name" placeholder="Enter your name" required />
-            </div>
-          </div>
-          <div class="field-group">
-            <label>Email Address</label>
-            <div class="input-box">
-              <span>✉️</span>
-              <input type="email" id="reg-email" placeholder="you@example.com" required />
-            </div>
-          </div>
-          <div class="field-group">
-            <label>Create Password (Min. 8 chars)</label>
-            <div class="input-box">
-              <span>🔒</span>
-              <input type="password" id="reg-pass" minlength="8" placeholder="Create password" required />
-            </div>
-          </div>
-          <div class="field-group">
-            <label>Confirm Password</label>
-            <div class="input-box">
-              <span>🔒</span>
-              <input type="password" id="reg-confirm" minlength="8" placeholder="Confirm password" required />
-            </div>
-          </div>
-          <button type="submit" class="btn-trust full-width">Register</button>
-        </form>
-
-        <p class="switch-text">Already have an account? <a href="#" onclick="toggleAuthCard('login')">Log in here</a></p>
-      </div>
-    </div>
-  </main>
-
-  <!-- ==================== 2. MAIN WEBSITE CONTENT ==================== -->
-  <div id="main-website" class="hidden">
-    <!-- HERO SECTION -->
-    <section id="top" class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-left">
-          <div class="initiative-badge">
-            <span class="dot"></span> FREE PUBLIC CYBER AWARENESS INITIATIVE
-          </div>
-          <h2 class="hero-title">
-            <span class="jump-text" data-text="Pause. Verify.">Pause. Verify.</span>
-            <span class="highlight-cyan jump-text" data-text="Stay Safe.">Stay Safe.</span>
-          </h2>
-          <p class="hero-desc">
-            Scammers rely on 2 minutes of panic to steal hard-earned savings through fake UPI/QR requests,
-            "Digital Arrest" video threats, part-time task traps, and malicious WhatsApp <code>.apk</code> links.
-            Check any suspicious message or call in <strong>30 seconds</strong> before you act.
-          </p>
-          <div class="hero-cta-row">
-            <a href="#scam-checker" class="btn-trust">🔍 Verify a Message Now</a>
-            <a href="#golden-hour" class="btn-outline-light">📞 Emergency Help (1930)</a>
-          </div>
-          <div class="built-for-row">
-            <span>Built for:</span>
-            <span class="tag-pill">Senior Citizens</span>
-            <span class="tag-pill">Homemakers</span>
-            <span class="tag-pill">Students</span>
-            <span class="tag-pill">Families</span>
-          </div>
-        </div>
-
-        <!-- 30-Second Golden Rules Card -->
-        <div class="golden-rules-card float-card">
-          <div class="rules-header">
-            <span class="rules-badge">30-SECOND GOLDEN RULES</span>
-            <span class="shield-label">SafeCheck Shield</span>
-          </div>
-          <div class="rule-item">
-            <span class="rule-num">1</span>
-            <div>
-              <h4>Receiving money NEVER requires a PIN or QR Scan</h4>
-              <p>UPI PIN is only for sending money out of your account.</p>
-            </div>
-          </div>
-          <div class="rule-item">
-            <span class="rule-num">2</span>
-            <div>
-              <h4>Police & Courts NEVER do "Digital Arrest" on Video Call</h4>
-              <p>Hang up immediately if someone threatens you on WhatsApp/Skype.</p>
-            </div>
-          </div>
-          <div class="rule-item">
-            <span class="rule-num">3</span>
-            <div>
-              <h4>Never install <code>.apk</code> files sent on WhatsApp</h4>
-              <p>Fake wedding cards, courier tracking, or bank APK files steal OTPs.</p>
-            </div>
-          </div>
-          <div class="rules-footer">
-            <span>Already lost money?</span>
-            <a href="#golden-hour">Open Golden Hour Checklist →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 1: QUICK SCAM CHECK TOOL -->
-    <section id="scam-checker" class="section-pad">
-      <div class="container">
-        <div class="section-head center">
-          <span class="step-pill">STEP 1 • INSTANT VERIFICATION</span>
-          <h2 class="jump-text center-jump" data-text="Quick Scam Check Tool">Quick Scam Check Tool</h2>
-          <p>Paste any suspicious SMS, WhatsApp message, phone number, link, or describe what the caller is asking you to do. Get an instant risk check in 30 seconds.</p>
-        </div>
-
-        <div class="checker-card">
-          <p class="preset-label">OR TAP A COMMON SITUATION TO TEST IMMEDIATELY:</p>
-          <div class="preset-row">
-            <button onclick="setPreset('Buyer sent a QR code asking me to scan and enter UPI PIN to get ₹5,000')">"Scan QR / Enter PIN to get money"</button>
-            <button onclick="setPreset('Received RTO_Challan_Update.apk file on WhatsApp')">"Received an .apk file on WhatsApp"</button>
-            <button onclick="setPreset('+92 300 8492019 calling on video call claiming CBI Digital Arrest parcel scam')">"Police / Courier Video Call Threat"</button>
-            <button onclick="setPreset('Earn ₹3,000/day liking YouTube videos in Telegram part-time task job')">"Telegram Part-Time Task Job"</button>
-            <button onclick="setPreset('Your A/c XX4821 is debited for Rs.499.00 via UPI. If not done by you, call official bank helpline.')">"Standard Bank Debit Alert SMS"</button>
-          </div>
-
-          <label for="scam-text" class="input-label">Paste Suspicious Message, Link, Phone Number, or Describe the Call:</label>
-          <textarea id="scam-text" rows="4" placeholder="Example: 'Dear customer, your electricity power will be disconnected tonight at 9:30 PM. Call +92 300 8492019 immediately or click bit.ly/update-bill...'"></textarea>
-
-          <div class="checker-btn-row">
-            <button class="btn-trust" onclick="verifyScam()">🛡️ Verify Now (30-Sec Check)</button>
-            <button class="btn-clear" onclick="clearChecker()">Clear Text</button>
-          </div>
-
-          <div id="scam-result" class="result-box hidden"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 2: LIVE SCAM ALERTS -->
-    <section id="live-alerts" class="section-pad alt-bg">
-      <div class="container">
-        <div class="alerts-top-row">
-          <div>
-            <span class="step-pill">STEP 2 • KNOW THE TRAPS</span>
-            <h2 class="jump-text" data-text="Live Scam Alerts">Live Scam Alerts</h2>
-            <p>Understand the top 4 cyber frauds targeting families today in simple, jargon-free language.</p>
-          </div>
-          <div class="activity-pill pulse-glow">🔴 High Activity Alert</div>
-        </div>
-
-        <div class="alerts-grid">
-          <div class="scam-card hover-lift">
-            <div class="card-top">
-              <span class="card-icon">📲</span>
-              <span class="tag-red">MOST COMMON</span>
-            </div>
-            <h3>1. UPI & QR Code Scam</h3>
-            <p class="how-text"><strong>How it works:</strong> Scammers pretend to buy your old furniture on OLX/Facebook or offer fake cashback. They send a QR code or "Collect Request" claiming you must scan and enter your UPI PIN to <em>receive</em> money.</p>
-            <div class="red-flags">
-              <strong>RED FLAGS:</strong>
-              <ul>
-                <li>Buyer insists on paying advance immediately without seeing item</li>
-                <li>"Scan this QR code to credit money to your bank"</li>
-                <li>Asking for your 4-digit or 6-digit UPI PIN</li>
-              </ul>
-            </div>
-            <div class="golden-rule-box">Golden Rule: You NEVER need a PIN, OTP, or QR Scan to receive money!</div>
-          </div>
-
-          <div class="scam-card hover-lift">
-            <div class="card-top">
-              <span class="card-icon">💼</span>
-              <span class="tag-amber">HIGH FINANCIAL LOSS</span>
-            </div>
-            <h3>2. Fake Job & Part-Time Task Scam</h3>
-            <p class="how-text"><strong>How it works:</strong> You get a WhatsApp message offering ₹2,000–₹5,000/day for liking YouTube videos or rating hotels on Google Maps. After paying small amounts first to build trust, they add you to a Telegram group and demand large "prepaid investment tasks".</p>
-            <div class="red-flags">
-              <strong>RED FLAGS:</strong>
-              <ul>
-                <li>High salary for effortless work from home</li>
-                <li>Moved from WhatsApp to a Telegram "Mentor" group</li>
-                <li>Asking you to deposit money to unlock your earned balance</li>
-              </ul>
-            </div>
-            <div class="golden-rule-box">Golden Rule: A real job pays YOU—it never asks you to deposit money!</div>
-          </div>
-
-          <div class="scam-card hover-lift">
-            <div class="card-top">
-              <span class="card-icon">📹</span>
-              <span class="tag-red">FEAR & INTIMIDATION</span>
-            </div>
-            <h3>3. "Digital Arrest" & Fake Courier Scam</h3>
-            <p class="how-text"><strong>How it works:</strong> Fraudsters pose as FedEx/DHL, Police, CBI, or RBI officers on a video call wearing fake uniforms. They claim your Aadhaar is linked to drugs or money laundering, order you not to disconnect the video, and demand money for "verification".</p>
-            <div class="red-flags">
-              <strong>RED FLAGS:</strong>
-              <ul>
-                <li>"Do not tell your family or disconnect this video call"</li>
-                <li>Fake arrest warrants sent on WhatsApp</li>
-                <li>Demanding money transfer to "clear your name"</li>
-              </ul>
-            </div>
-            <div class="golden-rule-box">Golden Rule: Indian Law has NO "Digital Arrest". Cut the call & tell family!</div>
-          </div>
-
-          <div class="scam-card hover-lift">
-            <div class="card-top">
-              <span class="card-icon">📱</span>
-              <span class="tag-blue">PHONE HIJACK</span>
-            </div>
-            <h3>4. Fake Loan App & Malicious APK Scam</h3>
-            <p class="how-text"><strong>How it works:</strong> Scammers send an Android <code>.apk</code> file disguised as "PM Yojana", "Wedding Card", "RTO Challan", or "Instant Loan". Installing it gives hackers secret access to read all your bank SMS OTPs and contacts.</p>
-            <div class="red-flags">
-              <strong>RED FLAGS:</strong>
-              <ul>
-                <li>File name ends with <strong>.apk</strong> instead of .pdf or .jpg</li>
-                <li>Phone asks permission to "Install Unknown Apps"</li>
-                <li>Instant loan apps asking for Gallery & Contacts access</li>
-              </ul>
-            </div>
-            <div class="golden-rule-box">Golden Rule: Only install apps from Google Play Store or Apple App Store!</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 3: GOLDEN HOUR EMERGENCY PLAN -->
-    <section id="golden-hour" class="section-pad">
-      <div class="container">
-        <div class="emergency-hero-box">
-          <div>
-            <span class="emerg-badge">EMERGENCY ACTION PLAN • FIRST 60 MINUTES</span>
-            <h2>Already Sent Money or Clicked a Bad Link?</h2>
-            <p>Act within the <span class="highlight-cyan">Golden Hour (First 1 Hour)</span>! Reporting immediately helps Cyber Police freeze the scammer's bank account before they withdraw your money.</p>
-          </div>
-          <div class="emerg-actions">
-            <a href="tel:1930" class="btn-trust">📞 Call 1930 Immediately</a>
-            <a href="https://cybercrime.gov.in" target="_blank" class="btn-outline-light">Report at cybercrime.gov.in ↗</a>
-          </div>
-        </div>
-
-        <div class="steps-5-grid">
-          <div class="step-card hover-lift">
-            <span class="step-num">1</span>
-            <h4>Dial 1930 Now</h4>
-            <p>Call the National Cyber Crime Helpline <strong>1930</strong> with the transaction ID (UTR number) to freeze funds.</p>
-          </div>
-          <div class="step-card hover-lift">
-            <span class="step-num">2</span>
-            <h4>Block Bank & UPI</h4>
-            <p>Call your bank's fraud helpline immediately to temporarily freeze net banking, cards, and UPI ID.</p>
-          </div>
-          <div class="step-card hover-lift">
-            <span class="step-num">3</span>
-            <h4>Turn Off Internet</h4>
-            <p>If you installed an <code>.apk</code> file, turn on Airplane Mode immediately so hackers cannot read OTPs.</p>
-          </div>
-          <div class="step-card hover-lift">
-            <span class="step-num">4</span>
-            <h4>Save Screenshots</h4>
-            <p>Take screenshots of chats, phone numbers, UPI IDs, and bank SMS alerts as police evidence.</p>
-          </div>
-          <div class="step-card hover-lift">
-            <span class="step-num">5</span>
-            <h4>File Online Report</h4>
-            <p>Submit your complaint on <strong>cybercrime.gov.in</strong> and keep the acknowledgment number safe.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 4: AUTO-REDIRECT 2-MINUTE FAMILY SAFETY QUIZ -->
-    <section id="safety-quiz" class="section-pad alt-bg">
-      <div class="container">
-        <div class="section-head center">
-          <span class="step-pill">STEP 4 • AUTO-NEXT FAMILY QUIZ</span>
-          <h2 class="jump-text center-jump" data-text="2-Minute Family Safety Quiz">2-Minute Family Safety Quiz</h2>
-          <p>Tap any answer below — it will show the simple explanation and automatically move to the next question!</p>
-        </div>
-
-        <div class="quiz-card" id="quiz-container">
-          <div class="quiz-meta">
-            <span id="q-counter">Question 1 of 5</span>
-            <span id="q-score">Score: 0</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="q-progress" style="width: 20%;"></div>
-          </div>
-          <h3 id="q-text">Loading question...</h3>
-          <div id="q-options" class="options-list"></div>
-          <div id="q-feedback" class="quiz-feedback hidden"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER BANNER -->
-    <footer class="family-footer-banner">
-      <div class="container">
-        <h3>Protect Your Family Today — Share SafeCheck (Emarathe)</h3>
-        <p>Show this website to your parents, grandparents, and neighborhood communities. Awareness is the strongest shield.</p>
-      </div>
-    </footer>
   </div>
 
-  <script src="script.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDCEaj2GgM6LIRqNWaW-QF-0qbGuJfZtYc",
+      authDomain: "safe-check-af3ef.firebaseapp.com",
+      projectId: "safe-check-af3ef",
+      storageBucket: "safe-check-af3ef.firebasestorage.app",
+      messagingSenderId: "181445222957",
+      appId: "1:181445222957:web:362cdefe9b4b9f5fc30ea4",
+      measurementId: "G-XP099WR6B2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    let isSignupMode = false;
+
+    const authSection = document.getElementById("authSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const formTitle = document.getElementById("formTitle");
+    const formSubtitle = document.getElementById("formSubtitle");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const btnZone = document.getElementById("btnZone");
+    const bar1 = document.getElementById("bar1");
+    const bar2 = document.getElementById("bar2");
+    const progressText = document.getElementById("progressText");
+    const switchPrefix = document.getElementById("switchPrefix");
+    const toggleModeBtn = document.getElementById("toggleModeBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const loggedUserEmail = document.getElementById("loggedUserEmail");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    function isFormValid() {
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+      const passOk = passwordInput.value.length >= 8;
+      return { emailOk, passOk, allOk: emailOk && passOk };
+    }
+
+    function updateProgress() {
+      const { emailOk, passOk, allOk } = isFormValid();
+      const count = (emailOk ? 1 : 0) + (passOk ? 1 : 0);
+
+      bar1.classList.toggle("active", emailOk);
+      bar2.classList.toggle("active", passOk);
+
+      if (allOk) {
+        progressText.textContent = "2/2 Ready! Click to continue.";
+        submitBtn.classList.add("ready");
+        submitBtn.style.transform = "translate(0px, 0px)";
+      } else {
+        progressText.textContent = `${count}/2 Fill the form. Until then, it runs.`;
+        submitBtn.classList.remove("ready");
+      }
+    }
+
+    emailInput.addEventListener("input", updateProgress);
+    passwordInput.addEventListener("input", updateProgress);
+
+    submitBtn.addEventListener("mouseenter", () => {
+      if (!isFormValid().allOk) {
+        const maxX = (btnZone.clientWidth - submitBtn.offsetWidth) / 2 - 12;
+        const maxY = (btnZone.clientHeight - submitBtn.offsetHeight) / 2 - 8;
+        const randX = (Math.random() * 2 - 1) * maxX;
+        const randY = (Math.random() * 2 - 1) * maxY;
+        submitBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+      }
+    });
+
+    function showMessage(text, type) {
+      statusMsg.textContent = text;
+      statusMsg.className = `msg ${type}`;
+    }
+
+    toggleModeBtn.addEventListener("click", () => {
+      isSignupMode = !isSignupMode;
+      statusMsg.className = "msg";
+
+      if (isSignupMode) {
+        formTitle.textContent = "Create account";
+        formSubtitle.textContent = "Create your account to access SafeCheck.";
+        submitBtn.textContent = "Create account";
+        switchPrefix.textContent = "Already have an account?";
+        toggleModeBtn.textContent = "Log in";
+      } else {
+        formTitle.textContent = "Welcome back";
+        formSubtitle.textContent = "The button is shy. Fill the form and it might stop running.";
+        submitBtn.textContent = "Log in";
+        switchPrefix.textContent = "New here?";
+        toggleModeBtn.textContent = "Create an account";
+      }
+    });
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isFormValid().allOk) {
+        showMessage("Enter a valid email and at least 8-character password.", "error");
+        return;
+      }
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      try {
+        if (isSignupMode) {
+          await createUserWithEmailAndPassword(auth, email, password);
+          showMessage("Account created! Signing in...", "success");
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (error) {
+        if (error.code === "auth/invalid-credential" || error.code === "auth/user-not-found") {
+          showMessage("No account found for this email. Click 'Create an account' first.", "error");
+        } else if (error.code === "auth/email-already-in-use") {
+          showMessage("Email already exists. Switch to 'Log in'.", "error");
+        } else {
+          showMessage("Error: " + error.message, "error");
+        }
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      emailInput.value = "";
+      passwordInput.value = "";
+      updateProgress();
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authSection.style.display = "none";
+        dashboardSection.style.display = "block";
+        loggedUserEmail.textContent = user.email;
+      } else {
+        authSection.style.display = "block";
+        dashboardSection.style.display = "none";
+      }
+    });
+  </script>
 </body>
 </html>
