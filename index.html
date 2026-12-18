@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeCheck - Login & Sign Up</title>
+  <title>SafeCheck - Secure Login</title>
   <style>
     * {
       margin: 0;
@@ -77,6 +77,17 @@
       color: #e2e8f0;
     }
 
+    .forgot-link {
+      color: #34d399;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
     .input-wrap {
       display: flex;
       align-items: center;
@@ -138,6 +149,11 @@
       transform: translate(0, 0) !important;
     }
 
+    .action-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .progress-row {
       display: flex;
       align-items: center;
@@ -187,6 +203,7 @@
       border-radius: 8px;
       font-size: 12.5px;
       display: none;
+      line-height: 1.4;
     }
 
     .msg.error {
@@ -198,7 +215,7 @@
 
     .msg.success {
       background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      border: 1px solid rgba(52, 211, 153, 0.4);
       color: #6ee7b7;
       display: block;
     }
@@ -258,6 +275,7 @@
         <div class="field">
           <div class="label-row">
             <label for="passwordInput">Password</label>
+            <span class="forgot-link" id="forgotPasswordBtn">Forgot?</span>
           </div>
           <div class="input-wrap">
             <span>🔒</span>
@@ -288,7 +306,7 @@
       <div class="badge">✔ Authenticated</div>
       <h1>SafeCheck Ready</h1>
       <p class="subtitle" id="loggedUserEmail" style="margin-bottom: 10px;"></p>
-      <p style="font-size: 13px; color: #cbd5e1;">You are securely signed in.</p>
+      <p style="font-size: 13px; color: #cbd5e1;">உங்கள் Account சரிபார்க்கப்பட்டு உள்ளே நுழைந்துவிட்டீர்கள்.</p>
       <button id="logoutBtn" class="logout-btn">Log out</button>
     </div>
   </div>
@@ -299,6 +317,7 @@
       getAuth,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
+      sendPasswordResetEmail,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
@@ -331,6 +350,7 @@
     const progressText = document.getElementById("progressText");
     const switchPrefix = document.getElementById("switchPrefix");
     const toggleModeBtn = document.getElementById("toggleModeBtn");
+    const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
     const statusMsg = document.getElementById("statusMsg");
     const loggedUserEmail = document.getElementById("loggedUserEmail");
     const logoutBtn = document.getElementById("logoutBtn");
@@ -376,50 +396,73 @@
       statusMsg.className = `msg ${type}`;
     }
 
+    // Password Reset (Forgot?)
+    forgotPasswordBtn.addEventListener("click", async () => {
+      const email = emailInput.value.trim();
+      if (!email) {
+        showMessage("Password மாற்ற முதலில் Email உள்ளிடவும்.", "error");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showMessage("Password reset link உங்கள் Email-க்கு அனுப்பப்பட்டது.", "success");
+      } catch (error) {
+        showMessage("பிழை: " + error.message, "error");
+      }
+    });
+
     toggleModeBtn.addEventListener("click", () => {
       isSignupMode = !isSignupMode;
       statusMsg.className = "msg";
 
       if (isSignupMode) {
         formTitle.textContent = "Create account";
-        formSubtitle.textContent = "Create your account to access SafeCheck.";
+        formSubtitle.textContent = "புதிய Account உருவாக்கி SafeCheck-க்குள் இணையுங்கள்.";
         submitBtn.textContent = "Create account";
         switchPrefix.textContent = "Already have an account?";
         toggleModeBtn.textContent = "Log in";
+        forgotPasswordBtn.style.display = "none";
       } else {
         formTitle.textContent = "Welcome back";
         formSubtitle.textContent = "The button is shy. Fill the form and it might stop running.";
         submitBtn.textContent = "Log in";
         switchPrefix.textContent = "New here?";
         toggleModeBtn.textContent = "Create an account";
+        forgotPasswordBtn.style.display = "inline";
       }
     });
 
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isFormValid().allOk) {
-        showMessage("Enter a valid email and at least 8-character password.", "error");
+        showMessage("சரியான Email மற்றும் குறைந்தது 8 எழுத்து Password உள்ளிடவும்.", "error");
         return;
       }
 
       const email = emailInput.value.trim();
       const password = passwordInput.value;
+      submitBtn.disabled = true;
 
       try {
         if (isSignupMode) {
           await createUserWithEmailAndPassword(auth, email, password);
-          showMessage("Account created! Signing in...", "success");
+          showMessage("Account உருவாக்கப்பட்டது! உள்ளே செல்கிறோம்...", "success");
         } else {
+          // Strict Firebase check: Account இருந்தால் மட்டுமே Login ஆகும்
           await signInWithEmailAndPassword(auth, email, password);
         }
       } catch (error) {
-        if (error.code === "auth/invalid-credential" || error.code === "auth/user-not-found") {
-          showMessage("No account found for this email. Click 'Create an account' first.", "error");
+        if (error.code === "auth/invalid-credential" || error.code === "auth/user-not-found" || error.code === "auth/wrong-password") {
+          showMessage("தவறான Email/Password அல்லது Account இல்லை. முதலில் 'Create an account' கிளிக் செய்து Account உருவாக்கவும்.", "error");
         } else if (error.code === "auth/email-already-in-use") {
-          showMessage("Email already exists. Switch to 'Log in'.", "error");
+          showMessage("இந்த Email ஏற்கனவே உள்ளது. 'Log in' பக்கத்திற்குச் செல்லவும்.", "error");
+        } else if (error.code === "auth/operation-not-allowed") {
+          showMessage("Firebase Console-ல் Email/Password இன்னும் ON செய்யப்படவில்லை.", "error");
         } else {
-          showMessage("Error: " + error.message, "error");
+          showMessage("பிழை: " + error.message, "error");
         }
+      } finally {
+        submitBtn.disabled = false;
       }
     });
 
