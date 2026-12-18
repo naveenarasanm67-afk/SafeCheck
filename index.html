@@ -40,7 +40,7 @@
       color: #052e16; border: none; border-radius: 10px; font-size: 15px;
       font-weight: 700; cursor: pointer;
     }
-    .btn:disabled { background: #334155; color: #94a3b8; }
+    .btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
     .msg { margin-bottom: 14px; padding: 10px; border-radius: 8px; font-size: 12.5px; display: none; }
     .msg.error { background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fca5a5; display: block; }
     .msg.success { background: rgba(16,185,129,0.15); border: 1px solid #34d399; color: #6ee7b7; display: block; }
@@ -136,7 +136,13 @@
         showMsg("Account உருவாக்கப்பட்டது! Login பக்கத்திற்குச் செல்கிறோம்...", "success");
         setTimeout(() => { window.location.href = "index.html"; }, 1200);
       } catch (err) {
-        showMsg(err.code === "auth/email-already-in-use" ? "இந்த Email ஏற்கனவே உள்ளது." : err.message, "error");
+        if (err.code === "auth/operation-not-allowed") {
+          showMsg("Firebase Console-ல் Email/Password Enable செய்யப்படவில்லை.", "error");
+        } else if (err.code === "auth/email-already-in-use") {
+          showMsg("இந்த Email ஏற்கனவே உள்ளது. Log in பக்கத்திற்குச் செல்லவும்.", "error");
+        } else {
+          showMsg(err.message, "error");
+        }
       } finally {
         submitBtn.disabled = false;
       }
