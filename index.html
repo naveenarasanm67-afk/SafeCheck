@@ -3,322 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafeCheck - Secure Login & Sign Up</title>
+  <title>SafeCheck - Create Account</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at top, #0f172a 0%, #050810 100%);
-      color: #f8fafc;
-      padding: 20px;
-      position: relative;
-      overflow-x: hidden;
+      color: #f8fafc; padding: 20px;
     }
-
-    .stars {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(2px 2px at 15% 25%, #fff, transparent),
-        radial-gradient(2px 2px at 35% 75%, #cbd5e1, transparent),
-        radial-gradient(1.5px 1.5px at 70% 20%, #fff, transparent),
-        radial-gradient(2px 2px at 85% 65%, #e2e8f0, transparent);
-      background-size: 400px 400px;
-      opacity: 0.45;
-    }
-
     .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 420px;
-      background: rgba(13, 21, 32, 0.95);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 20px;
-      padding: 32px 26px;
-      box-shadow: 0 0 35px rgba(52, 211, 153, 0.12), 0 20px 50px rgba(0, 0, 0, 0.6);
+      width: 100%; max-width: 420px; background: rgba(13, 21, 32, 0.95);
+      border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 20px;
+      padding: 32px 26px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
-
-    h1 {
-      font-size: 26px;
-      font-weight: 800;
-      color: #6ee7b7;
-      margin-bottom: 6px;
+    h1 { font-size: 26px; color: #6ee7b7; margin-bottom: 6px; }
+    .subtitle { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #e2e8f0; margin-bottom: 6px; }
+    input {
+      width: 100%; background: #0b1220; border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px; padding: 12px 14px; color: #f8fafc; font-size: 14px; outline: none;
     }
-
-    .subtitle {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-bottom: 20px;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    .forgot-link {
-      color: #34d399;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #0b1220;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 10px;
-      padding: 11px 14px;
-    }
-
-    .input-wrap:focus-within {
-      border-color: #34d399;
-    }
-
-    .input-wrap input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #f8fafc;
-      font-size: 14px;
-    }
-
-    .captcha-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
+    input:focus { border-color: #34d399; }
+    .captcha-row { display: flex; gap: 10px; margin-bottom: 8px; }
     .captcha-box {
-      flex: 1;
-      background: #1e293b;
-      border: 1px dashed #34d399;
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 6px;
-      color: #6ee7b7;
-      user-select: none;
+      flex: 1; background: #1e293b; border: 1px dashed #34d399; border-radius: 8px;
+      padding: 10px; text-align: center; font-size: 18px; font-weight: 800;
+      letter-spacing: 6px; color: #6ee7b7; user-select: none;
     }
-
     .refresh-btn {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 8px;
-      padding: 10px 14px;
-      cursor: pointer;
-      font-size: 16px;
+      background: #1e293b; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px; padding: 0 16px; cursor: pointer; font-size: 18px;
     }
-
-    .submit-btn {
-      width: 100%;
-      margin-top: 10px;
-      padding: 13px;
-      background: #10b981;
-      color: #052e16;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
+    .btn {
+      width: 100%; margin-top: 10px; padding: 13px; background: #10b981;
+      color: #052e16; border: none; border-radius: 10px; font-size: 15px;
+      font-weight: 700; cursor: pointer;
     }
-
-    .submit-btn:hover {
-      background: #34d399;
-    }
-
-    .submit-btn:disabled {
-      background: #334155;
-      color: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    .switch-text {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 13px;
-      color: #94a3b8;
-    }
-
-    .switch-link {
-      color: #10b981;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .msg {
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      display: none;
-      line-height: 1.4;
-    }
-
-    .msg.error {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      display: block;
-    }
-
-    .msg.success {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6ee7b7;
-      display: block;
-    }
-
-    #dashboardSection {
-      display: none;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .logout-btn {
-      width: 100%;
-      margin-top: 22px;
-      padding: 12px;
-      background: rgba(239, 68, 68, 0.15);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .btn:disabled { background: #334155; color: #94a3b8; }
+    .msg { margin-bottom: 14px; padding: 10px; border-radius: 8px; font-size: 12.5px; display: none; }
+    .msg.error { background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fca5a5; display: block; }
+    .msg.success { background: rgba(16,185,129,0.15); border: 1px solid #34d399; color: #6ee7b7; display: block; }
+    .link-row { text-align: center; margin-top: 18px; font-size: 13px; color: #94a3b8; }
+    .link-row a { color: #10b981; font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="stars"></div>
-
   <div class="card">
-    <div id="authSection">
-      <h1 id="formTitle">Welcome back</h1>
-      <p class="subtitle" id="formSubtitle">Log in with your User ID (Email) and Password.</p>
+    <h1>Create Account</h1>
+    <p class="subtitle">SafeCheck-ல் புதிய கணக்கு தொடங்கவும்.</p>
+    <div id="statusMsg" class="msg"></div>
 
-      <div id="statusMsg" class="msg"></div>
-
-      <form id="authForm">
-        <!-- Email / User ID -->
-        <div class="field">
-          <div class="label-row">
-            <label for="emailInput" id="emailLabel">User ID (Email)</label>
-          </div>
-          <div class="input-wrap">
-            <span>📧</span>
-            <input type="email" id="emailInput" placeholder="you@safecheck.in" required />
-          </div>
+    <form id="signupForm">
+      <div class="field">
+        <label>Email ID</label>
+        <input type="email" id="emailInput" placeholder="you@safecheck.in" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="passwordInput" placeholder="Min. 8 characters" required />
+      </div>
+      <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPasswordInput" placeholder="Re-enter password" required />
+      </div>
+      <div class="field">
+        <label>Captcha Verification</label>
+        <div class="captcha-row">
+          <div class="captcha-box" id="captchaText"></div>
+          <button type="button" class="refresh-btn" id="refreshBtn">↻</button>
         </div>
+        <input type="text" id="captchaInput" placeholder="Enter captcha code above" required />
+      </div>
+      <button type="submit" id="submitBtn" class="btn">Create Account</button>
+    </form>
 
-        <!-- Password -->
-        <div class="field">
-          <div class="label-row">
-            <label for="passwordInput">Password</label>
-            <span class="forgot-link" id="forgotPasswordBtn">Forgot?</span>
-          </div>
-          <div class="input-wrap">
-            <span>🔒</span>
-            <input type="password" id="passwordInput" placeholder="Min. 8 characters" required />
-          </div>
-        </div>
-
-        <!-- Create Account-ல் மட்டும் காட்டும் பகுதிகள் -->
-        <div id="signupOnlyFields" style="display: none;">
-          <div class="field">
-            <div class="label-row">
-              <label for="confirmPasswordInput">Confirm Password</label>
-            </div>
-            <div class="input-wrap">
-              <span>🔑</span>
-              <input type="password" id="confirmPasswordInput" placeholder="Re-enter password" />
-            </div>
-          </div>
-
-          <div class="field">
-            <div class="label-row">
-              <label for="captchaInput">Captcha Verification</label>
-            </div>
-            <div class="captcha-row">
-              <div class="captcha-box" id="captchaText">A7K9P</div>
-              <button type="button" class="refresh-btn" id="refreshCaptchaBtn" title="Refresh Captcha">↻</button>
-            </div>
-            <div class="input-wrap">
-              <span>🛡️</span>
-              <input type="text" id="captchaInput" placeholder="Enter captcha code above" />
-            </div>
-          </div>
-        </div>
-
-        <button type="submit" id="submitBtn" class="submit-btn">Log in</button>
-      </form>
-
-      <p class="switch-text">
-        <span id="switchPrefix">New here?</span>
-        <span class="switch-link" id="toggleModeBtn">Create an account</span>
-      </p>
-    </div>
-
-    <!-- Login ஆன பிறகு மட்டும் காட்டும் Dashboard -->
-    <div id="dashboardSection">
-      <div class="badge">✔ Authenticated</div>
-      <h1>SafeCheck Ready</h1>
-      <p class="subtitle" id="loggedUserEmail" style="margin-bottom: 10px;"></p>
-      <p style="font-size: 13px; color: #cbd5e1;">உங்கள் Account வெற்றிகரமாக சரிபார்க்கப்பட்டது.</p>
-      <button id="logoutBtn" class="logout-btn">Log out</button>
-    </div>
+    <p class="link-row">Already have an account? <a href="index.html">Log in</a></p>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      sendPasswordResetEmail,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
 
-    const firebaseConfig = {
+    const app = initializeApp({
       apiKey: "AIzaSyDCEaj2GgM6LIRqNWaW-QF-0qbGuJfZtYc",
       authDomain: "safe-check-af3ef.firebaseapp.com",
       projectId: "safe-check-af3ef",
@@ -326,159 +93,52 @@
       messagingSenderId: "181445222957",
       appId: "1:181445222957:web:362cdefe9b4b9f5fc30ea4",
       measurementId: "G-XP099WR6B2"
-    };
-
-    const app = initializeApp(firebaseConfig);
+    });
     const auth = getAuth(app);
 
-    let isSignupMode = false;
-    let currentCaptcha = "";
-
-    const authSection = document.getElementById("authSection");
-    const dashboardSection = document.getElementById("dashboardSection");
-    const formTitle = document.getElementById("formTitle");
-    const formSubtitle = document.getElementById("formSubtitle");
-    const emailLabel = document.getElementById("emailLabel");
-    const emailInput = document.getElementById("emailInput");
-    const passwordInput = document.getElementById("passwordInput");
-    const signupOnlyFields = document.getElementById("signupOnlyFields");
-    const confirmPasswordInput = document.getElementById("confirmPasswordInput");
+    let captchaCode = "";
     const captchaText = document.getElementById("captchaText");
     const captchaInput = document.getElementById("captchaInput");
-    const refreshCaptchaBtn = document.getElementById("refreshCaptchaBtn");
-    const forgotPasswordBtn = document.getElementById("forgotPasswordBtn");
-    const submitBtn = document.getElementById("submitBtn");
-    const switchPrefix = document.getElementById("switchPrefix");
-    const toggleModeBtn = document.getElementById("toggleModeBtn");
     const statusMsg = document.getElementById("statusMsg");
-    const loggedUserEmail = document.getElementById("loggedUserEmail");
-    const logoutBtn = document.getElementById("logoutBtn");
+    const submitBtn = document.getElementById("submitBtn");
 
-    function generateCaptcha() {
+    function makeCaptcha() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let code = "";
-      for (let i = 0; i < 5; i++) {
-        code += chars[Math.floor(Math.random() * chars.length)];
-      }
-      currentCaptcha = code;
-      captchaText.textContent = code;
+      captchaCode = Array.from({ length: 5 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      captchaText.textContent = captchaCode;
       captchaInput.value = "";
     }
+    makeCaptcha();
+    document.getElementById("refreshBtn").addEventListener("click", makeCaptcha);
 
-    generateCaptcha();
-    refreshCaptchaBtn.addEventListener("click", generateCaptcha);
-
-    function showMessage(text, type) {
+    function showMsg(text, type) {
       statusMsg.textContent = text;
       statusMsg.className = `msg ${type}`;
     }
 
-    // Login <-> Create Account மாற்றம்
-    toggleModeBtn.addEventListener("click", () => {
-      isSignupMode = !isSignupMode;
-      statusMsg.className = "msg";
-      if (isSignupMode) {
-        formTitle.textContent = "Create account";
-        formSubtitle.textContent = "Fill Email, Password, Confirm Password & Captcha.";
-        emailLabel.textContent = "Email ID";
-        signupOnlyFields.style.display = "block";
-        forgotPasswordBtn.style.display = "none";
-        submitBtn.textContent = "Create account";
-        switchPrefix.textContent = "Already have an account?";
-        toggleModeBtn.textContent = "Log in";
-        generateCaptcha();
-      } else {
-        formTitle.textContent = "Welcome back";
-        formSubtitle.textContent = "Log in with your User ID (Email) and Password.";
-        emailLabel.textContent = "User ID (Email)";
-        signupOnlyFields.style.display = "none";
-        forgotPasswordBtn.style.display = "inline";
-        submitBtn.textContent = "Log in";
-        switchPrefix.textContent = "New here?";
-        toggleModeBtn.textContent = "Create an account";
-      }
-    });
-
-    // Password Reset (Forgot?)
-    forgotPasswordBtn.addEventListener("click", async () => {
-      const email = emailInput.value.trim();
-      if (!email) {
-        showMessage("Password மாற்ற முதலில் Email ID உள்ளிடவும்.", "error");
-        return;
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showMessage("Password reset link உங்கள் Email-க்கு அனுப்பப்பட்டது.", "success");
-      } catch (error) {
-        showMessage("பிழை: " + error.message, "error");
-      }
-    });
-
-    // Submit (பட்டனை கிளிக் செய்தால் மட்டுமே Login/Signup நடக்கும்)
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      statusMsg.className = "msg";
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const confirmPass = document.getElementById("confirmPasswordInput").value;
+      const enteredCaptcha = captchaInput.value.trim().toUpperCase();
 
-      const email = emailInput.value.trim();
-      const password = passwordInput.value;
-
-      if (!email || password.length < 8) {
-        showMessage("சரியான Email மற்றும் குறைந்தது 8 எழுத்து Password உள்ளிடவும்.", "error");
-        return;
-      }
-
-      if (isSignupMode) {
-        const confirmPass = confirmPasswordInput.value;
-        const enteredCaptcha = captchaInput.value.trim().toUpperCase();
-
-        if (password !== confirmPass) {
-          showMessage("Password மற்றும் Confirm Password பொருந்தவில்லை.", "error");
-          return;
-        }
-        if (enteredCaptcha !== currentCaptcha) {
-          showMessage("Captcha தவறானது. மீண்டும் முயற்சிக்கவும்.", "error");
-          generateCaptcha();
-          return;
-        }
+      if (password.length < 8) return showMsg("Password குறைந்தது 8 எழுத்துக்கள் இருக்க வேண்டும்.", "error");
+      if (password !== confirmPass) return showMsg("Password மற்றும் Confirm Password பொருந்தவில்லை.", "error");
+      if (enteredCaptcha !== captchaCode) {
+        makeCaptcha();
+        return showMsg("Captcha தவறானது. மீண்டும் உள்ளிடவும்.", "error");
       }
 
       submitBtn.disabled = true;
       try {
-        if (isSignupMode) {
-          await createUserWithEmailAndPassword(auth, email, password);
-          showMessage("Account உருவாக்கப்பட்டது!", "success");
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (error) {
-        if (error.code === "auth/invalid-credential" || error.code === "auth/user-not-found" || error.code === "auth/wrong-password") {
-          showMessage("தவறான User ID / Password. முதலில் 'Create an account' செய்யவும்.", "error");
-        } else if (error.code === "auth/email-already-in-use") {
-          showMessage("இந்த Email ஏற்கனவே உள்ளது. 'Log in' பக்கத்திற்குச் செல்லவும்.", "error");
-        } else {
-          showMessage("பிழை: " + error.message, "error");
-        }
+        await createUserWithEmailAndPassword(auth, email, password);
+        showMsg("Account உருவாக்கப்பட்டது! Login பக்கத்திற்குச் செல்கிறோம்...", "success");
+        setTimeout(() => { window.location.href = "index.html"; }, 1200);
+      } catch (err) {
+        showMsg(err.code === "auth/email-already-in-use" ? "இந்த Email ஏற்கனவே உள்ளது." : err.message, "error");
       } finally {
         submitBtn.disabled = false;
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      await signOut(auth);
-      emailInput.value = "";
-      passwordInput.value = "";
-      confirmPasswordInput.value = "";
-      captchaInput.value = "";
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        authSection.style.display = "none";
-        dashboardSection.style.display = "block";
-        loggedUserEmail.textContent = user.email;
-      } else {
-        authSection.style.display = "block";
-        dashboardSection.style.display = "none";
       }
     });
   </script>
